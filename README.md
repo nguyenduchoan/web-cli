@@ -1,5 +1,7 @@
 # Agent CLI Web Controller
 
+Trong Server Hub, chọn **Điều phối agent** để mở bản dùng thử tại `/agent-work/`. Bản này mô phỏng từ tạo project đến bàn giao qua BA, Dev và QA, với dữ liệu của tab hiện tại. [Hồ sơ BA/PM và thiết kế giao diện](docs/agile/agent-orchestration/README.md)
+
 Repo hiện có thêm **Server Hub**: trang chính đăng nhập username/password,
 VietQR ở `/vietqr/` và Web CLI ở `/api/web-cli/` với 2FA riêng. Bật bằng
 `SERVER_HUB_ORIGIN`; khi không đặt biến này, chế độ Web CLI độc lập vẫn hoạt động.

@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../h
 const files = new Map<string, string>([
   ["/", "index.html"], ["/login", "index.html"],
   ["/hub-assets/app.css", "app.css"], ["/hub-assets/app.js", "app.js"], ["/favicon.svg", "favicon.svg"],
+  ["/agent-work/", "agent-work/index.html"],
   ["/vietqr/", "vietqr/index.html"], ["/vietqr/index.html", "vietqr/index.html"],
   ...["styles.css", "app.js", "payload.js", "vendor/qrcode-1.5.4.min.js", "vendor/qrcode-LICENSE.txt"].map((name): [string, string] => [`/vietqr/${name}`, `vietqr/${name}`])
 ]);
@@ -23,11 +24,21 @@ export async function registerHub(app: FastifyInstance, config: AppConfig): Prom
     const body = await fs.readFile(path.join(root, filename));
     app.get(url, async (_request, reply) => reply.type(types[path.extname(filename)]).send(body));
   }
+  const workflowBundle = path.resolve(root, "../../web/dist/agent-work/app.js");
+  const workflowJavaScript = await fs.readFile(workflowBundle).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== "ENOENT") throw error;
+    return undefined;
+  });
+  app.get("/agent-work/app.js", async (_request, reply) => workflowJavaScript
+    ? reply.type(types[".js"]).send(workflowJavaScript)
+    : reply.code(503).type("text/plain; charset=utf-8").send("Chưa build giao diện Điều phối agent."));
+  app.get("/agent-work", async (_request, reply) => reply.redirect("/agent-work/", 308));
   app.get("/vietqr", async (_request, reply) => reply.redirect("/vietqr/", 308));
   app.get("/hub-api/services", async () => ({
     services: [
       { id: "vietqr", title: "VietQR Studio", url: "/vietqr/", status: "ready" },
-      { id: "web-cli", title: "Web CLI", url: "/api/web-cli/", status: "ready" }
+      { id: "web-cli", title: "Web CLI", url: "/api/web-cli/", status: "ready" },
+      { id: "agent-work", title: "Điều phối agent", url: "/agent-work/", status: "ready" }
     ],
     agentCount: config.agents.length, projectCount: config.projects.length
   }));

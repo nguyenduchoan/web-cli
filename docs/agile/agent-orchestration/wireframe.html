@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0c1421">
+  <title>Điều phối agent · Wireframe</title>
+  <style>
+/* Bản sao CSS dùng chung để chia sẻ wireframe dưới dạng một tệp ngoại tuyến. */
+:root {
+  --ui-font: Inter, ui-sans-serif, system-ui, sans-serif;
+  --ui-bg: #0c1421;
+  --ui-text: #e8edf5;
+  --ui-muted: #a6b7cb;
+  --ui-surface: #152131;
+  --ui-border: #344357;
+  --ui-field-bg: #0d1929;
+  --ui-secondary: #1a293b;
+  --ui-secondary-hover: #23354b;
+  --ui-accent: #68dcc0;
+  --ui-accent-hover: #8fe6d0;
+  --ui-on-accent: #103429;
+  --ui-focus: var(--ui-accent);
+  --ui-success: #9fe5d2;
+  --ui-success-bg: #193932;
+  --ui-warning: #f0cf9f;
+  --ui-warning-bg: #3a3021;
+  --ui-danger: #ffc3bb;
+  --ui-danger-bg: #442526;
+  --ui-info: #b9d9ff;
+  --ui-info-bg: #182f4a;
+  --ui-overlay: rgb(4 10 19 / 74%);
+  --ui-radius: 9px;
+  --ui-panel-radius: 16px;
+  --ui-control-size: 44px;
+}
+
+[data-ui-theme="terminal"] {
+  color-scheme: dark;
+  --ui-bg: #0a0b0a;
+  --ui-text: #f4f4f5;
+  --ui-muted: #a1a1aa;
+  --ui-surface: #111311;
+  --ui-border: #ffffff26;
+  --ui-field-bg: #151815;
+  --ui-secondary: #ffffff0d;
+  --ui-secondary-hover: #ffffff1a;
+  --ui-accent: #34d399;
+  --ui-accent-hover: #6ee7b7;
+  --ui-on-accent: #071a12;
+  --ui-focus: #6ee7b7;
+  --ui-overlay: #000a;
+}
+
+[data-ui-theme="light"] {
+  color-scheme: light;
+  --ui-bg: #f6f8f7;
+  --ui-text: #10243e;
+  --ui-muted: #56667a;
+  --ui-surface: #fff;
+  --ui-border: #cdd8e0;
+  --ui-field-bg: #fff;
+  --ui-secondary: #edf1f3;
+  --ui-secondary-hover: #e0e8eb;
+  --ui-accent: #071b35;
+  --ui-accent-hover: #15385f;
+  --ui-on-accent: #fff;
+  --ui-focus: #27664e;
+  --ui-success: #23674b;
+  --ui-success-bg: #edf9f1;
+  --ui-warning: #775316;
+  --ui-warning-bg: #fff6df;
+  --ui-danger: #a4372b;
+  --ui-danger-bg: #fff1ee;
+  --ui-info: #214e80;
+  --ui-info-bg: #eaf3fd;
+}
+
+.ui-button,
+.ui-field {
+  box-sizing: border-box;
+  min-height: var(--ui-control-size);
+  min-width: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  background: var(--ui-secondary);
+  font: 600 0.875rem/1.3 var(--ui-font);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ui-button:where(:hover, :active):not(:disabled) {
+  background: var(--ui-secondary-hover);
+}
+
+.ui-button--primary {
+  background: var(--ui-accent);
+  border-color: transparent;
+  color: var(--ui-on-accent);
+}
+
+.ui-button--primary:where(:hover, :active):not(:disabled) {
+  background: var(--ui-accent-hover);
+}
+
+.ui-button--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ui-muted);
+}
+
+.ui-button--danger {
+  background: transparent;
+  border-color: var(--ui-danger);
+  color: var(--ui-danger);
+}
+
+.ui-button--danger:where(:hover, :active):not(:disabled) {
+  background: var(--ui-danger-bg);
+}
+
+.ui-button--icon {
+  min-width: var(--ui-control-size);
+  padding-inline: 0.5rem;
+}
+
+.ui-button:disabled,
+.ui-field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-field {
+  background: var(--ui-field-bg);
+  padding: 0.5rem 0.75rem;
+  font: 400 1rem/1.4 var(--ui-font);
+}
+
+.ui-field::placeholder {
+  color: var(--ui-muted);
+}
+
+.ui-surface {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-dialog {
+  color: var(--ui-text);
+  width: min(calc(100% - 2rem), 35rem);
+  max-height: calc(var(--app-height, 100dvh) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ui-dialog::backdrop {
+  background: var(--ui-overlay);
+}
+
+.ui-tone-success { --ui-tone-text: var(--ui-success); --ui-tone-bg: var(--ui-success-bg); }
+.ui-tone-warning { --ui-tone-text: var(--ui-warning); --ui-tone-bg: var(--ui-warning-bg); }
+.ui-tone-danger { --ui-tone-text: var(--ui-danger); --ui-tone-bg: var(--ui-danger-bg); }
+.ui-tone-info { --ui-tone-text: var(--ui-info); --ui-tone-bg: var(--ui-info-bg); }
+
+.ui-badge,
+.ui-alert {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-tone-bg, var(--ui-secondary));
+  color: var(--ui-tone-text, var(--ui-muted));
+  overflow-wrap: anywhere;
+}
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ui-alert {
+  border-radius: var(--ui-radius);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+:is(.ui-button, .ui-field):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+:is(.ui-button, .ui-surface, .ui-alert, .ui-badge)[hidden] {
+  display: none !important;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { color-scheme: dark; font-family: var(--ui-font); color: var(--ui-text); background: #090f19; }
+body { margin: 0; line-height: 1.5; }
+button, input, textarea, select { font: inherit; }
+input, select, textarea { max-width: 100%; }
+a { color: var(--ui-accent); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+h1, h2, h3, p, ol, ul, dl { margin: 0; }
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.13; letter-spacing: -.04em; }
+h2 { font-size: 1.12rem; line-height: 1.35; }
+h3 { font-size: 1rem; line-height: 1.35; }
+small, .meta { font-size: .8125rem; color: var(--ui-muted); }
+.frame { display: flex; flex-direction: column; max-width: 48rem; height: 100dvh; margin: auto; background: var(--ui-bg); }
+.mast, .dock, .decision-dock, #network, #notice { flex: none; }
+.mast, .row, .title-line, .split, .actions { display: flex; align-items: center; gap: .65rem; }
+.mast, .title-line, .split { justify-content: space-between; }
+.mast { padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left)); border-bottom: 1px solid var(--ui-border); }
+.brand { display: flex; align-items: center; gap: .65rem; color: var(--ui-text); font-weight: 700; text-decoration: none; min-height: 44px; }
+.brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; background: var(--ui-accent); color: var(--ui-on-accent); border-radius: .6rem; font: 700 .95rem ui-monospace, monospace; }
+.demo { color: var(--ui-muted); font-size: .75rem; }
+main { flex: 1; min-height: 0; overflow: auto; padding: 1.35rem max(1rem, env(safe-area-inset-right)) 1.35rem max(1rem, env(safe-area-inset-left)); overflow-wrap: anywhere; outline: none; }
+main > * + *, form > * + * { margin-top: 1.05rem; }
+.heading > * + * { margin-top: .38rem; }
+.stack { display: grid; gap: .65rem; }
+.panel { padding: 1rem; }
+.panel > * + * { margin-top: .65rem; }
+.task { display: block; padding: .95rem 1rem; text-decoration: none; color: var(--ui-text); }
+.task:hover { border-color: var(--ui-accent); }
+.task > * + * { margin-top: .45rem; }
+.task .split { align-items: flex-start; }
+.task strong { font-size: 1.03rem; }
+.mono { font: .8rem/1.45 ui-monospace, monospace; color: var(--ui-muted); }
+.accent { color: var(--ui-accent); }
+.project-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .6rem; }
+label.field, fieldset { display: grid; gap: .45rem; min-width: 0; }
+label.field > span, legend { font-size: .9rem; font-weight: 650; }
+select.ui-field, input.ui-field, textarea.ui-field { width: 100%; }
+textarea { resize: vertical; }
+fieldset { border: 0; padding: 0; margin-inline: 0; }
+legend { margin-bottom: .4rem; padding: 0; }
+.choice { display: flex; align-items: flex-start; gap: .65rem; padding: .7rem .8rem; min-height: 48px; background: var(--ui-field-bg); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); cursor: pointer; }
+.choice:has(input:checked) { background: #172e2e; border-color: var(--ui-accent); }
+input[type=radio] { accent-color: var(--ui-accent); width: 1.1rem; height: 1.1rem; margin: .14rem 0 0; flex: none; }
+.choice > span { display: grid; }
+details { min-width: 0; }
+summary { cursor: pointer; padding-block: .6rem; min-height: 44px; color: var(--ui-accent); font-weight: 600; }
+details > :last-child { margin-bottom: .2rem; }
+.roles, .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .65rem; }
+.actions { flex-wrap: wrap; }
+.wide { width: 100%; }
+.rail { display: flex; padding: 0; list-style: none; margin-block: .8rem .2rem; gap: .35rem; }
+.rail li { flex: 1; border-top: 3px solid var(--ui-border); padding-top: .32rem; font-size: .78rem; color: var(--ui-muted); }
+.rail li.past { border-color: #398b79; }
+.rail li.current { border-color: var(--ui-accent); color: var(--ui-text); font-weight: 700; }
+.timeline, .criteria { list-style: none; padding: 0; }
+.timeline li { margin-left: .28rem; padding: 0 0 .95rem 1.05rem; border-left: 1px solid var(--ui-border); position: relative; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; width: 7px; height: 7px; top: .48rem; left: -4px; background: var(--ui-accent); border-radius: 50%; }
+.timeline li p, .criteria li p { margin-top: .2rem; }
+.criteria li { padding: .65rem 0; border-bottom: 1px solid var(--ui-border); }
+.criteria li:last-child { border: 0; }
+.dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .24rem; padding: .55rem max(.45rem, env(safe-area-inset-right)) max(.55rem, env(safe-area-inset-bottom)) max(.45rem, env(safe-area-inset-left)); border-top: 1px solid var(--ui-border); background: #101d2d; }
+.dock a { display: flex; align-items: center; justify-content: center; gap: .25rem; flex-wrap: wrap; min-height: 46px; min-width: 0; border-radius: var(--ui-radius); font-size: .78rem; text-decoration: none; font-weight: 650; color: var(--ui-muted); }
+.dock a[aria-current=page] { color: var(--ui-accent); background: var(--ui-secondary); }
+.dock #nav-new, .dock #dock-submit { color: var(--ui-on-accent); background: var(--ui-accent); }
+.dock #dock-submit { padding-inline: .4rem; font-size: .78rem; }
+.dock-count { border-radius: 50%; min-width: 1.1rem; text-align: center; background: #483923; color: var(--ui-warning); }
+.decision-dock { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; padding: .55rem max(.6rem, env(safe-area-inset-right)) max(.55rem, env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left)); border-top: 1px solid var(--ui-border); background: #101d2d; }
+.decision-dock > * { flex: 1 1 auto; padding-inline: .5rem; }
+.empty { text-align: center; padding: 1.5rem .9rem; }
+dialog { margin: auto; padding: 1.15rem; }
+dialog h2 { margin-bottom: .55rem; }
+dialog .actions { justify-content: flex-end; }
+#network { margin: .7rem 1rem 0; }
+#notice:not(:empty) { margin: .7rem 1rem 0; }
+#notice:empty { height: 0; overflow: hidden; }
+@media (max-height: 480px) { .mast { padding-block: .25rem; } main { padding-block: .75rem; } }
+@media (min-width: 750px) { .frame { border-inline: 1px solid var(--ui-border); } main { padding-inline: 2rem; } .mast { padding-inline: 2rem; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="mast">
+      <a class="brand" href="#jobs"><span class="brand-mark" aria-hidden="true">›_</span>Điều phối agent</a>
+      <span class="demo">Bản mô phỏng</span>
+    </header>
+    <p class="ui-alert ui-tone-warning" id="network" role="status" hidden></p>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <main id="screen" tabindex="-1"></main>
+    <nav id="navigation" class="dock" aria-label="Điều hướng chính">
+      <a href="#jobs" id="nav-jobs">Công việc</a>
+      <a href="#inbox" id="nav-inbox">Hộp chờ <span class="dock-count" id="inbox-count"></span></a>
+      <a href="#agents" id="nav-agents">Agent</a>
+      <a href="#new" id="nav-new">+ Giao việc</a>
+      <button id="dock-submit" type="submit" form="new-form" class="ui-button ui-button--primary" data-write hidden>Giao việc</button>
+    </nav>
+    <footer class="decision-dock" id="decision-dock" aria-label="Thao tác của màn hình" hidden></footer>
+    <dialog id="decision" class="ui-surface ui-dialog" aria-labelledby="decision-title">
+      <form id="decision-form">
+        <h2 id="decision-title"></h2>
+        <p id="decision-body"></p>
+        <label class="field" id="reason-field"><span>Lý do yêu cầu sửa</span><textarea id="reason" class="ui-field" rows="3" maxlength="500"></textarea></label>
+        <div class="actions"><button type="button" class="ui-button" id="close-decision">Quay lại</button><button type="submit" data-write class="ui-button ui-button--danger" id="confirm-decision"></button></div>
+      </form>
+    </dialog>
+  </div>
+  <noscript>Bật JavaScript để thử các luồng trong wireframe.</noscript>
+  <script>
+  (function startWireframe() {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const screen = $("screen");
+  const providers = ["Codex CLI", "Claude Code"];
+  const defaultRoles = { ba: providers[0], dev: providers[1], qa: providers[0] };
+  const roleNames = { ba: "BA", dev: "Dev", qa: "QA" };
+  const storageKey = "wireframe.dieu-phoi-agent.v1";
+  const phaseNames = {
+    queue: ["Xếp hàng", ""], ba: ["BA đang phân tích", "info"], brief: ["Chờ chốt đầu bài", "warning"],
+    dev: ["Dev đang làm", "info"], qa: ["QA đang kiểm tra", "info"], approval: ["Chờ tôi duyệt", "warning"],
+    pack: ["Đang đóng gói", "info"], done: ["Đã bàn giao", "success"], stop: ["Đã dừng", ""],
+    blocked: ["Tạm chặn", "danger"]
+  };
+  const activePhases = ["queue", "ba", "dev", "qa", "pack"];
+  const waitPhases = ["brief", "approval", "blocked"];
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[ch]);
+  const slug = name => name.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48).replace(/-+$/, "");
+  const msg = (from, to, text) => ({ from, to, text });
+  const jobBase = {
+    project: "ghi-chu", roles: defaultRoles, start: "talk", handover: "manual", version: 1, calls: 1,
+    fixes: 0, due: 0, answer: "", criterion: "", entries: [], updated: 0
+  };
+  function initialState() {
+    const intro = msg("Quản lý", "BA", "Giao bài toán và điều kiện hoàn thành.");
+    return {
+      projects: [{ id: "ghi-chu", name: "Ghi chú cá nhân" }], project: "ghi-chu", next: 104,
+      jobs: [
+        { ...jobBase, id: "101", title: "Giữ bộ lọc sau khi tải lại", phase: "approval", calls: 3,
+          criterion: "Bộ lọc đã chọn vẫn hiển thị đúng sau khi tải lại trang.", entries: [intro,
+            msg("BA", "Dev", "Đã nhận đặc tả v1. Giữ bộ lọc đang chọn sau khi tải lại."),
+            msg("Dev", "QA", "Đã nhận bản sửa v1 và hướng dẫn kiểm tra trên điện thoại."),
+            msg("QA", "Quản lý", "Đã kiểm tra v1. Các tiêu chí đạt, chờ quyết định bàn giao.")] },
+        { ...jobBase, id: "102", title: "Lọc ghi chú theo thời gian", phase: "brief", criterion: "Chỉ hiện ghi chú trong khoảng thời gian đã chọn.",
+          entries: [intro, msg("BA", "Quản lý", "Nếu chưa có dữ liệu phù hợp, anh/chị muốn hiển thị gì?")] },
+        { ...jobBase, id: "103", title: "Đổi tên ghi chú ngay trong danh sách", phase: "done", handover: "auto", start: "auto", version: 2, calls: 5, fixes: 1, demoQaRework: true,
+          criterion: "Tên mới được giữ sau khi mở lại danh sách.", entries: [intro,
+            msg("BA", "Dev", "Đã nhận đặc tả v1 và tiêu chí lưu tên mới."),
+            msg("Dev", "QA", "Đã nhận bản sửa v1."),
+            msg("QA", "Dev", "AC-01 chưa đạt ở v1. Tên cũ xuất hiện sau khi tải lại."),
+            msg("Dev", "QA", "Đã nhận bản sửa v2 để kiểm lại AC-01."),
+            msg("QA", "Điều phối", "AC-01 và AC-02 đạt trên v2. Đã tự bàn giao theo chính sách.")] }
+      ]
+    };
+  }
+  let state;
+  try { state = JSON.parse(sessionStorage.getItem(storageKey)) || initialState(); }
+  catch { state = initialState(); }
+  function save() {
+    try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Cho phép thử trong tab riêng tư. */ }
+  }
+  let decision = null;
+  let dockActions = "";
+  let noticeTimer;
+  const projectName = id => state.projects.find(p => p.id === id)?.name || id;
+  const findJob = id => state.jobs.find(j => j.id === id);
+  const route = () => (location.hash.slice(1) || "jobs").split("/");
+  function go(path) {
+    if (location.hash === "#" + path) render(true);
+    else location.hash = path;
+  }
+  function announce(text) {
+    clearTimeout(noticeTimer);
+    $("notice").className = "ui-alert ui-tone-info";
+    $("notice").textContent = text;
+    noticeTimer = setTimeout(() => { $("notice").textContent = ""; }, 4500);
+  }
+  function heading(title, subtitle) {
+    return `<div class="heading"><h1>${esc(title)}</h1>${subtitle ? `<p class="meta">${esc(subtitle)}</p>` : ""}</div>`;
+  }
+  function badge(phase) {
+    const [label, tone] = phaseNames[phase];
+    return `<span class="ui-badge ${tone ? "ui-tone-" + tone : ""}">${label}</span>`;
+  }
+  function link(path, label, primary = false) {
+    return `<a class="ui-button${primary ? " ui-button--primary" : ""}" href="#${esc(path)}">${esc(label)}</a>`;
+  }
+  function button(action, label, variant = "") {
+    return `<button type="button" class="ui-button${variant ? " ui-button--" + variant : ""}" data-action="${esc(action)}" data-write>${esc(label)}</button>`;
+  }
+  function selectOptions(values, current) {
+    return values.map(([value, label]) => `<option value="${esc(value)}"${value === current ? " selected" : ""}>${esc(label)}</option>`).join("");
+  }
+  function stageRail(j) {
+    const current = { queue: -1, ba: 0, brief: 0, dev: 1, qa: 2, approval: 3, pack: 3, done: 4 }[j.phase] ?? -1;
+    return `<ol class="rail" aria-label="Tiến trình">${["BA", "Dev", "QA", "Bàn giao"].map((name, i) => `<li class="${i < current ? "past" : i === current ? "current" : ""}"${i === current ? ' aria-current="step"' : ""}>${name}</li>`).join("")}</ol>`;
+  }
+  const jobTitle = j => j.title.length > 85 ? j.title.slice(0, 84) + "…" : j.title;
+  function card(j, showProject) {
+    return `<a class="ui-surface task" href="#job/${esc(j.id)}"><div class="split">${badge(j.phase)}<span class="mono">#${esc(j.id)}</span></div><strong>${esc(jobTitle(j))}</strong><p class="meta">${esc(showProject ? projectName(j.project) + " · " : "")}${j.roles.dev === j.roles.qa ? esc(j.roles.dev) : esc(j.roles.dev + " → " + j.roles.qa)} · bản v${j.version}</p></a>`;
+  }
+  function home() {
+    const jobs = state.jobs.filter(j => j.project === state.project);
+    const waiting = jobs.filter(j => waitPhases.includes(j.phase)).length;
+    return `${heading("Công việc", waiting ? waiting + " việc cần bạn xử lý" : "Đã xử lý hết các mục đang chờ")}<div class="project-row"><label class="field"><span>Project đang xem</span><select class="ui-field" id="project-picker">${selectOptions(state.projects.map(p => [p.id, p.name]), state.project)}</select></label>${link("project", "+ Tạo project")}</div>
+      <div class="title-line"><h2>${jobs.length ? "Việc trong project" : "Project đã sẵn sàng"}</h2><span class="meta">${jobs.length} việc</span></div>
+      ${jobs.length ? `<div class="stack">${jobs.map(j => card(j, false)).join("")}</div>` : `<div class="ui-surface empty stack"><p>Giao bài toán đầu tiên cho BA, Dev và QA.</p>${link("new", "Giao việc đầu tiên", true)}</div>`}`;
+  }
+  function projectForm() {
+    return `${heading("Tạo project", "Một repo Git riêng trên máy chủ của bạn.")}<form id="project-form">
+      <label class="field"><span>Tên project</span><input class="ui-field" id="project-name" required maxlength="80" placeholder="Ví dụ: Sổ công việc" autocomplete="off"></label>
+      <label class="field"><span>Mã repo</span><input class="ui-field" id="repo-slug" required maxlength="48" minlength="2" pattern="[a-z0-9][a-z0-9\\-]{0,46}[a-z0-9]" autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="slug-hint"><small id="slug-hint">2–48 ký tự, dùng chữ thường, số và gạch ngang.</small></label>
+      </form>`;
+  }
+  function choice(group, value, label, copy, checked = false) {
+    return `<label class="choice"><input type="radio" name="${group}" value="${value}"${checked ? " checked" : ""}><span><strong>${label}</strong><small>${copy}</small></span></label>`;
+  }
+  function newJobForm() {
+    const selects = Object.entries(roleNames).map(([r, label]) => `<label class="field"><span>${label}</span><select class="ui-field" name="role-${r}">${selectOptions(providers.map(p => [p, p]), defaultRoles[r])}</select></label>`).join("");
+    return `${heading("Giao bài toán", projectName(state.project))}<form id="new-form">
+      <label class="field"><span>Bài toán cần giải quyết</span><textarea class="ui-field" id="problem" required rows="3" maxlength="2000" placeholder="Ví dụ: Giữ bộ lọc trạng thái khi tải lại trang."></textarea></label>
+      <label class="field"><span>Dấu hiệu hoàn thành <small>(tùy chọn)</small></span><input class="ui-field" id="criterion" maxlength="300" placeholder="Người dùng sẽ kiểm tra kết quả thế nào?"></label>
+      <fieldset><legend>Cách bắt đầu</legend>${choice("start","talk","Trao đổi với BA","Xem đặc tả và trả lời trước khi Dev bắt đầu.",true)}${choice("start","auto","Giao trọn quy trình","BA ghi giả định và tự chuyển việc cho Dev.")}</fieldset>
+      <fieldset><legend>Khi QA đạt</legend>${choice("handover","manual","Tôi duyệt","Đưa kết quả vào hộp chờ của tôi.",true)}${choice("handover","auto","Tự bàn giao","Lưu bản bàn giao cục bộ ngay khi đủ bằng chứng.")}</fieldset>
+      <details class="ui-surface panel"><summary>Chọn agent cho từng vai</summary><div class="stack">
+        <label class="field"><span>Phân công</span><select id="preset" class="ui-field"><option value="mixed">Phối hợp Codex và Claude</option><option>Codex CLI</option><option>Claude Code</option><option value="custom">Tùy chỉnh theo vai</option></select></label>
+        <div class="roles">${selects}</div></div></details>
+      <div class="ui-surface panel" aria-live="polite"><h2>Trước khi gửi</h2><p id="summary"></p><p class="meta" id="role-summary"></p><p class="meta">Tối đa 8 lượt CLI, 30 phút xử lý và 1 vòng sửa.</p></div>
+      </form>`;
+  }
+  function inbox() {
+    const jobs = state.jobs.filter(j => waitPhases.includes(j.phase));
+    return `${heading("Hộp chờ", "Quyết định cần bạn xử lý trong các project.")}<div class="stack">${jobs.length ? jobs.map(j => card(j, true)).join("") : `<div class="ui-surface empty stack"><p>Đã xử lý hết các mục đang chờ.</p>${link("jobs","Xem công việc")}</div>`}</div>`;
+  }
+  function agents() {
+    return `${heading("Agent", "Khả năng theo vai trong dữ liệu pilot mô phỏng.")}<div class="stack">${providers.map(p => `<article class="ui-surface panel"><div class="split"><h2>${p}</h2><span class="ui-badge ui-tone-success">Sẵn sàng</span></div><p>BA · Dev · QA</p><p class="meta">Có thể nhận đầu bài, chuyển hiện vật và trả kết quả.</p></article>`).join("")}</div><p class="meta">OpenCode và AGY thuộc giai đoạn mở rộng.</p>`;
+  }
+  const criterionText = j => j.criterion || "Kết quả đáp ứng bài toán đã giao theo đặc tả BA.";
+  function exchanges(j) {
+    return `<section class="ui-surface panel"><h2>Trao đổi theo việc</h2><ol class="timeline">${j.entries.map(entry => `<li><strong>${esc(entry.from)} → ${esc(entry.to)}</strong><p class="meta">${esc(entry.text)}</p></li>`).join("")}</ol></section>`;
+  }
+  function evidence(j) {
+    return `<section class="ui-surface panel"><div class="split"><h2>Kết quả QA</h2><span class="ui-badge ui-tone-success">2/2 đạt</span></div>
+      <ul class="criteria"><li><strong>AC-01 · Nghiệp vụ</strong><p>${esc(criterionText(j))}</p><small>Bằng chứng mẫu · kiểm tra lại trên bản v${j.version}.</small></li>
+      <li><strong>AC-02 · Trên điện thoại</strong><p>Thao tác chính dùng được ở chiều rộng 360 px.</p><small>Bằng chứng mẫu · luồng hoàn thành trên bản v${j.version}.</small></li></ul>
+      <details><summary>Phiên bản và giới hạn thử</summary><p class="meta">Bản Dev v${j.version} · QA ${esc(j.roles.qa)} · Đặc tả BA v1. Bộ dữ liệu và bằng chứng trong wireframe được mô phỏng.</p></details></section>`;
+  }
+  function detail(j) {
+    let action = "";
+    if (j.phase === "brief") action = link("brief/" + j.id, "Trả lời và chốt đầu bài", true);
+    if (j.phase === "approval") action = link("review/" + j.id, "Xem bản chờ duyệt", true);
+    if (j.phase === "done") {
+      action = link("review/" + j.id, "Mở bản đã bàn giao", true);
+      if (j.demoQaRework) action += button("replay-qa", "Chạy lại tình huống QA yêu cầu sửa");
+    }
+    if (j.phase === "blocked") action = `<p class="ui-alert ui-tone-warning">Đã dùng hết vòng sửa. Có thể dừng và giao một lần chạy kế tiếp từ kết quả hiện tại.</p>`;
+    if (!["stop","done"].includes(j.phase)) action += button("stop", "Dừng việc", "quiet");
+    if (["stop","blocked"].includes(j.phase)) action += button("rerun", "Tạo lần chạy kế tiếp");
+    return `${heading(jobTitle(j), projectName(j.project) + " · #" + j.id)}<section class="ui-surface panel"><div class="split">${badge(j.phase)}<span class="mono">${j.calls}/8 lượt CLI</span></div>${stageRail(j)}<div class="actions">${action}</div></section>
+      <details class="ui-surface panel"><summary>Đầu bài và phân vai</summary><div class="stack"><p>${esc(j.title)}</p><p>${esc(criterionText(j))}</p><p class="meta">BA · ${esc(j.roles.ba)}<br>Dev · ${esc(j.roles.dev)}<br>QA · ${esc(j.roles.qa)}</p><p class="meta">${j.start === "talk" ? "Trao đổi với BA" : "Giao trọn quy trình"} · ${j.handover === "manual" ? "Tôi duyệt" : "Tự bàn giao"}</p>${j.previous ? link("job/" + j.previous,"Lần chạy trước #" + j.previous) : ""}</div></details>
+      ${exchanges(j)}${link("jobs","Về công việc")}`;
+  }
+  function brief(j) {
+    if (j.phase !== "brief") return detail(j);
+    return `${heading("Chốt đầu bài", projectName(j.project) + " · #" + j.id)}<section class="ui-surface panel"><div class="split"><h2>Đặc tả BA v1</h2>${badge(j.phase)}</div><p>${esc(j.title)}</p><p class="meta">Tiêu chí AC-01 · ${esc(criterionText(j))}</p></section>
+      <form id="brief-form"><label class="field"><span>BA cần làm rõ</span><small>Nếu chưa có dữ liệu phù hợp, anh/chị muốn hiển thị gì?</small><textarea id="brief-answer" class="ui-field" required rows="3" maxlength="500" placeholder="Ví dụ: Hiện danh sách trống và nút tạo mới."></textarea></label></form>`;
+  }
+  function review(j) {
+    if (!["approval","done"].includes(j.phase)) return detail(j);
+    const pending = j.phase === "approval";
+    return `${heading(pending ? "Duyệt bản bàn giao" : "Bản đã bàn giao", projectName(j.project) + " · #" + j.id)}<section class="ui-surface panel"><div class="split"><h2>Bản v${j.version}</h2>${badge(j.phase)}</div><p>${esc(jobTitle(j))}</p><p class="meta">Dev · ${esc(j.roles.dev)} → QA · ${esc(j.roles.qa)}</p>
+      <details><summary>Xem thay đổi mẫu</summary><p>${esc(criterionText(j))}</p><small>Đầu vào BA v1 → bản Dev v${j.version} → báo cáo QA v${j.version}.</small></details></section>
+      ${evidence(j)}<p class="meta">${pending ? "Duyệt sẽ bàn giao đúng phiên bản Git cục bộ đang xem." : "Biên bản mẫu ghi đầu bài, phiên bản, tiêu chí và lịch sử bàn giao."}</p>`;
+  }
+  function formSummary() {
+    const f = $("new-form");
+    if (!f) return;
+    const data = new FormData(f);
+    $("summary").textContent = (data.get("start") === "talk" ? "Bạn chốt đầu bài với BA. " : "BA tự chuyển đặc tả cho Dev. ") + (data.get("handover") === "manual" ? "Bạn duyệt sau khi QA đạt." : "QA đạt thì tự bàn giao.");
+    $("role-summary").textContent = Object.entries(roleNames).map(([r,n]) => n + " · " + data.get("role-" + r)).join(" / ");
+  }
+  function refreshNav() {
+    $("inbox-count").textContent = String(state.jobs.filter(j => waitPhases.includes(j.phase)).length);
+    const [p, id] = route();
+    const job = findJob(id);
+    const submit = (form, label) => `<button type="submit" form="${form}" data-write class="ui-button ui-button--primary">${label}</button>`;
+    let actions = "";
+    if (p === "project") actions = link("jobs","Quay lại") + submit("project-form","Tạo project và giao việc");
+    if (p === "brief" && job?.phase === "brief") actions = link("job/" + id,"Về việc") + submit("brief-form","Chốt đầu bài và giao Dev");
+    if (p === "review" && job?.phase === "approval") actions = link("job/" + id,"Về việc") + button("fix","Yêu cầu sửa") + button("approve","Duyệt v" + job.version,"primary");
+    if (p === "review" && job?.phase === "done") actions = link("job/" + id,"Về việc") + '<button type="button" class="ui-button ui-button--primary" data-action="download">Tải biên bản mẫu</button>';
+    $("navigation").hidden = Boolean(actions);
+    const dock = $("decision-dock");
+    dock.hidden = !actions;
+    if (dockActions !== actions) {
+      dock.innerHTML = actions;
+      dockActions = actions;
+    }
+    const tab = ["new","inbox","agents"].includes(p) ? p : "jobs";
+    $("nav-new").hidden = p === "new";
+    $("dock-submit").hidden = p !== "new";
+    document.querySelectorAll(".dock a").forEach(a => {
+      if (a.id === "nav-" + tab) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function showNetwork() {
+    $("network").hidden = navigator.onLine;
+    if (!navigator.onLine) $("network").textContent = "Đang ngoại tuyến. Nội dung đang nhập được giữ trong tab. Kết nối lại để gửi.";
+    document.querySelectorAll("[data-write]").forEach(el => { el.disabled = !navigator.onLine; });
+  }
+  function render(focus = false) {
+    const [page, id] = route();
+    const j = findJob(id);
+    if (j) state.project = j.project;
+    let content;
+    switch (page) {
+      case "jobs": content = home(); break;
+      case "project": content = projectForm(); break;
+      case "new": content = newJobForm(); break;
+      case "inbox": content = inbox(); break;
+      case "agents": content = agents(); break;
+      case "job": case "brief": case "review":
+        content = j ? (page === "job" ? detail(j) : page === "brief" ? brief(j) : review(j)) : heading("Không tìm thấy công việc", "Mở lại việc từ danh sách trong tab này.") + link("jobs","Về công việc"); break;
+      default: content = home();
+    }
+    screen.innerHTML = content;
+    formSummary(); refreshNav(); showNetwork();
+    if (focus) { screen.scrollTo(0, 0); screen.focus({ preventScroll: true }); }
+  }
+  function enter(j, phase) {
+    j.phase = phase;
+    j.updated = Date.now();
+    j.due = activePhases.includes(phase) ? j.updated + ({queue:600,ba:1200,dev:2200,qa:1800,pack:900})[phase] : 0;
+    if (["ba","dev","qa"].includes(phase)) j.calls++;
+  }
+  function advance(j) {
+    switch (j.phase) {
+      case "queue": enter(j,"ba"); break;
+      case "ba":
+        if (j.start === "talk") { j.entries.push(msg("BA","Quản lý","Cần chốt cách hiển thị khi chưa có dữ liệu.")); enter(j,"brief"); }
+        else { j.entries.push(msg("BA","Dev","Đã nhận đặc tả v1. Giả định dùng trạng thái trống hiện có.")); enter(j,"dev"); }
+        break;
+      case "dev": j.entries.push(msg("Dev","QA","Đã nhận bản sửa v" + j.version + " và tiêu chí để kiểm tra.")); enter(j,"qa"); break;
+      case "qa":
+        if (j.demoQaRework && j.version === 1) {
+          j.entries.push(msg("QA","Dev","AC-01 chưa đạt trên v1. Tên cũ xuất hiện sau khi tải lại. Sửa và gửi lại để QA chạy cùng phép thử."));
+          j.fixes++;
+          j.version++;
+          enter(j,"dev");
+          break;
+        }
+        j.entries.push(msg("QA", j.handover === "manual" ? "Quản lý" : "Điều phối", "Hai tiêu chí đạt trên bản v" + j.version + "."));
+        enter(j,j.handover === "manual" ? "approval" : "pack"); break;
+      case "pack": j.entries.push(msg("Điều phối","Quản lý","Đã lập biên bản bàn giao bản v" + j.version + ".")); enter(j,"done"); break;
+    }
+  }
+  function createJob(values) {
+    const j = { ...jobBase, ...values, id: String(state.next++), version: 1, calls: 0, fixes: 0, entries: [msg("Quản lý","BA","Đã giao bài toán cùng hai chính sách.")] };
+    enter(j,"queue"); state.jobs.unshift(j); save(); go("job/" + j.id);
+  }
+  screen.addEventListener("input", e => {
+    if (e.target.id === "project-name") {
+      e.target.setCustomValidity("");
+      if (!$("repo-slug").dataset.edited) {
+        $("repo-slug").value = slug(e.target.value);
+        $("repo-slug").setCustomValidity("");
+      }
+    }
+    if (e.target.id === "repo-slug") { e.target.dataset.edited = "1"; e.target.setCustomValidity(""); }
+    if (e.target.id === "problem" || e.target.id === "brief-answer") e.target.setCustomValidity("");
+  });
+  screen.addEventListener("click", e => {
+    if (e.target.matches('input[name="handover"]')) e.target.form.dataset.finalPicked = "1";
+  });
+  screen.addEventListener("change", e => {
+    if (e.target.id === "project-picker") { state.project = e.target.value; save(); render(); $("project-picker").focus(); return; }
+    const f = $("new-form");
+    if (!f) return;
+    if (e.target.name === "handover") f.dataset.finalPicked = "1";
+    if (e.target.name === "start" && !f.dataset.finalPicked) f.elements.handover.value = e.target.value === "auto" ? "auto" : "manual";
+    if (e.target.id === "preset" && e.target.value !== "custom") {
+      Object.keys(defaultRoles).forEach(r => { f.elements["role-" + r].value = e.target.value === "mixed" ? defaultRoles[r] : e.target.value; });
+    }
+    if (e.target.name.startsWith("role-")) $("preset").value = "custom";
+    formSummary();
+  });
+  screen.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!navigator.onLine) return;
+    const f = e.target;
+    if (f.id === "project-form") {
+      const name = $("project-name").value.trim(), key = $("repo-slug").value;
+      if (!name || state.projects.some(p => p.id === key)) {
+        const field = !name ? $("project-name") : $("repo-slug");
+        field.setCustomValidity(!name ? "Nhập tên project." : "Mã repo đã tồn tại. Hãy chọn mã khác."); field.reportValidity(); return;
+      }
+      state.projects.push({ id:key, name }); state.project = key; save(); go("new"); announce("Project đã sẵn sàng để giao việc."); return;
+    }
+    if (f.id === "new-form") {
+      const title = $("problem").value.trim();
+      if (!title) { $("problem").setCustomValidity("Nhập bài toán cần giải quyết."); $("problem").reportValidity(); return; }
+      const data = new FormData(f);
+      const roles = Object.fromEntries(Object.keys(defaultRoles).map(r => [r,data.get("role-" + r)]));
+      $("dock-submit").disabled = true;
+      createJob({ project: state.project, title, criterion: $("criterion").value.trim(), roles, start: data.get("start"), handover: data.get("handover") }); return;
+    }
+    if (f.id === "brief-form") {
+      const j = findJob(route()[1]); if (j?.phase !== "brief") { render(); return; }
+      const answer = $("brief-answer").value.trim();
+      if (!answer) { $("brief-answer").setCustomValidity("Nhập câu trả lời trước khi chốt."); $("brief-answer").reportValidity(); return; }
+      j.answer = answer; j.entries.push(msg("Quản lý","BA",answer), msg("BA","Dev","Đã nhận đặc tả v1 có câu trả lời của quản lý."));
+      enter(j,"dev"); save(); go("job/" + j.id);
+    }
+  });
+  function openDecision(j, type) {
+    decision = { id:j.id, type, version:j.version, phase:j.phase };
+    const fix = type === "fix";
+    $("decision-title").textContent = fix ? "Yêu cầu sửa bản v" + j.version : "Dừng việc #" + j.id + "?";
+    $("decision-body").textContent = fix ? (j.fixes >= 1 ? "Lần chạy đã hết vòng sửa. Ghi lý do để tạm chặn bàn giao và xem xét lần chạy kế tiếp." : "Ghi tiêu chí cần sửa để Dev nhận đúng ngữ cảnh.") : "Các bước tiếp theo sẽ dừng. Lịch sử và bản sửa đã ghi vẫn mở được.";
+    $("reason-field").hidden = !fix; $("reason").required = fix; $("reason").value = ""; $("reason").setCustomValidity("");
+    $("confirm-decision").textContent = fix ? "Gửi yêu cầu sửa" : "Xác nhận dừng";
+    $("decision").showModal(); (fix ? $("reason") : $("close-decision")).focus();
+  }
+  document.addEventListener("click", e => {
+    const action = e.target.closest("[data-action]")?.dataset.action;
+    const j = findJob(route()[1]); if (!action || !j) return;
+    if (action !== "download" && !navigator.onLine) return;
+    if (action === "download" && j.phase === "done") {
+      const data = { mota:"Biên bản mô phỏng", project:projectName(j.project), baiToan:j.title, phienBan:j.version, tieuChi:criterionText(j), phanVai:j.roles, lichSu:j.entries };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:"application/json"}));
+      const a = document.createElement("a"); a.href = url; a.download = "ban-giao-mau-" + j.id + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000); return;
+    }
+    if (action === "approve" && j.phase === "approval") {
+      j.entries.push(msg("Quản lý","Điều phối","Đã duyệt bản v" + j.version + ".")); enter(j,"pack"); save(); go("job/" + j.id); return;
+    }
+    if (action === "fix" && j.phase === "approval") { openDecision(j,"fix"); return; }
+    if (action === "stop" && !["stop","done"].includes(j.phase)) openDecision(j,"stop");
+    if (action === "replay-qa" && j.phase === "done" && j.demoQaRework) {
+      createJob({project:j.project,title:j.title,roles:{...j.roles},criterion:j.criterion,start:j.start,handover:j.handover,previous:j.id,demoQaRework:true});
+    }
+    if (action === "rerun" && ["stop","blocked"].includes(j.phase)) {
+      if (j.phase === "blocked") { j.entries.push(msg("Quản lý","Điều phối","Đóng lần bị chặn để mở lần kế tiếp.")); enter(j,"stop"); }
+      createJob({project:j.project,title:j.title,roles:{...j.roles},criterion:j.criterion,start:j.start,handover:j.handover,previous:j.id});
+    }
+  });
+  $("close-decision").addEventListener("click", () => $("decision").close());
+  $("reason").addEventListener("input", () => $("reason").setCustomValidity(""));
+  $("decision-form").addEventListener("submit", e => {
+    e.preventDefault(); if (!decision || !navigator.onLine) return;
+    const {id,type,phase,version} = decision, j = findJob(id);
+    if (!j || j.phase !== phase || j.version !== version) {
+      $("decision").close(); render(); announce("Việc đã đổi trạng thái. Hãy xem lại trước khi quyết định."); return;
+    }
+    if (type === "fix") {
+      const reason = $("reason").value.trim();
+      if (!reason) { $("reason").setCustomValidity("Nhập lý do cần sửa."); $("reason").reportValidity(); return; }
+      if (j.fixes >= 1) {
+        j.entries.push(msg("Quản lý","Điều phối","Tạm chặn bàn giao vì đã hết vòng sửa. " + reason));
+        enter(j,"blocked");
+      } else {
+        j.entries.push(msg("Quản lý","Dev",reason)); j.fixes++; j.version++; enter(j,"dev");
+      }
+    } else { j.entries.push(msg("Quản lý","Điều phối","Đã dừng việc trong bản mô phỏng.")); enter(j,"stop"); }
+    $("decision").close(); save(); go("job/" + j.id);
+  });
+  window.addEventListener("hashchange", () => { if ($("decision").open) $("decision").close(); render(true); });
+  window.addEventListener("offline", showNetwork);
+  window.addEventListener("online", () => {
+    const [page,id] = route();
+    if (page === "job" || (page === "brief" && findJob(id)?.phase !== "brief") || page === "review" || page === "inbox" || page === "jobs") render();
+    else showNetwork();
+  });
+  setInterval(() => {
+    const changed = state.jobs.filter(j => activePhases.includes(j.phase) && j.due && Date.now() >= j.due);
+    if (!changed.length) return;
+    changed.forEach(advance); save();
+    if (!navigator.onLine) return;
+    const [page,id] = route();
+    if (page === "jobs" || page === "inbox" || (page === "job" && changed.some(j => j.id === id))) render();
+    else refreshNav();
+  },350);
+  render();
+})();
+  </script>
+</body>
+</html>

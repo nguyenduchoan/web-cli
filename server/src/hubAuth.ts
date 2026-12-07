@@ -123,6 +123,9 @@ export class HubAuth {
         ].includes(pathname);
       if (isPublic) return;
       if (!this.valid(this.sessionKey(request.raw), true)) {
+        if (request.method === "GET" && (pathname === "/agent-work/" || pathname === "/agent-work")) {
+          return reply.redirect("/login?next=agent-work", 303);
+        }
         if (request.method === "GET" && !pathname.startsWith("/api/") && !pathname.startsWith("/hub-api/")) return reply.redirect("/login", 303);
         return reply.code(401).send({ message: "Vui lòng đăng nhập Server Hub.", loginUrl: "/login" });
       }

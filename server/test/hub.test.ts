@@ -32,6 +32,14 @@ test("hub gates static files, internal API and first enrollment; Origin, cookies
   assert.equal((await f.app.inject({ url: "/vietqr/", headers })).statusCode, 303);
   assert.equal((await f.app.inject({ url: "/api/projects", headers })).statusCode, 401);
   assert.equal((await f.app.inject({ url: "/hub-api/web-cli-setup", headers })).statusCode, 401);
+  for (const url of ["/agent-work/", "/agent-work?next=//example.org"]) {
+    const response = await f.app.inject({ url, headers });
+    assert.equal(response.statusCode, 303, url);
+    assert.equal(response.headers.location, "/login?next=agent-work");
+  }
+  const protectedWorkflow = await f.app.inject({ url: "/agent-work/app.js", headers });
+  assert.equal(protectedWorkflow.statusCode, 303);
+  assert.equal(protectedWorkflow.headers.location, "/login");
   assert.equal((await f.app.inject({ url: "/login", headers })).statusCode, 200);
   assert.equal((await f.app.inject({ url: "/hub-api/status", headers: { host: "hub.example.test" } })).statusCode, 403);
   assert.equal((await f.post("/hub-api/login", { username: "owner", password: f.password }, { origin: "https://evil.example" })).statusCode, 403);
@@ -41,6 +49,12 @@ test("hub gates static files, internal API and first enrollment; Origin, cookies
   const cookie = cookieOf(login, "__Host-server_hub");
   const setCookie = String(login.headers["set-cookie"]);
   for (const flag of ["HttpOnly", "Secure", "SameSite=Strict", "Path=/"]) assert.ok(setCookie.includes(flag));
+  const agentWork = await f.app.inject({ url: "/agent-work/", headers: { ...headers, cookie } });
+  assert.equal(agentWork.statusCode, 200);
+  assert.match(agentWork.body, /src="\/agent-work\/app\.js"/);
+  const services = await f.app.inject({ url: "/hub-api/services", headers: { ...headers, cookie } });
+  assert.ok(services.json().services.some((service: { id: string; url: string }) =>
+    service.id === "agent-work" && service.url === "/agent-work/"));
   assert.equal((await f.app.inject({ url: "/vietqr/", headers: { ...headers, cookie } })).statusCode, 200);
   assert.equal((await f.app.inject({ url: "/api/projects", headers: { ...headers, cookie } })).statusCode, 401, "hub alone does not grant terminal access");
   assert.equal((await f.app.inject({ url: "/hub-api/web-cli-setup", headers: { ...headers, cookie } })).statusCode, 200);

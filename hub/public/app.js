@@ -1,6 +1,12 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const showMessage = (id, message) => { $(id).textContent = message; $(id).hidden = !message; };
+  const opensAgentWork = () => new URLSearchParams(location.search).get('next') === 'agent-work';
+  function loginDestination() {
+    const hash = location.hash;
+    if (opensAgentWork()) return '/agent-work/' + (/^#(?:jobs|inbox|agents|project|new|(?:job|brief|review)\/\d+)$/.test(hash) ? hash : '');
+    return /^#session=[0-9a-f-]{36}$/i.test(hash) ? `/api/web-cli/${hash}` : '/';
+  }
   async function api(url, data) {
     const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(15000), ...(data === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }) });
     const body = await response.json();
@@ -16,17 +22,19 @@
       const state = await api('/hub-api/status');
       if (!state.authenticated && location.pathname !== '/login') { location.replace('/login'); return; }
       if (state.authenticated && location.pathname === '/login') {
-        const hash = location.hash;
-        const target = /^#session=[0-9a-f-]{36}$/i.test(hash) ? `/api/web-cli/${hash}` : '/';
-        location.replace(target);
+        location.replace(loginDestination());
         return;
       }
+      $('login-purpose').textContent = opensAgentWork()
+        ? 'Đăng nhập để mở Điều phối agent.'
+        : 'Đăng nhập để mở không gian dịch vụ của bạn.';
       $('login-view').hidden = state.authenticated; $('hub-view').hidden = !state.authenticated;
       if (state.authenticated) {
         $('greeting').textContent = `CHÀO ${state.username.toUpperCase()} · KHÔNG GIAN DỊCH VỤ`;
         $('initial-notice').hidden = !state.mustChangePassword;
         const data = await api('/hub-api/services');
         $('availability').textContent = `● ${data.services.filter((s) => s.status === 'ready').length} dịch vụ sẵn sàng`;
+        document.querySelector('.section-heading .count').textContent = String(data.services.length).padStart(2, '0');
         $('agent-count').textContent = `${data.agentCount} terminal & agent`;
       }
     } catch (error) { showMessage('page-error', error.message || 'Mất kết nối. Vui lòng thử lại.'); $('retry').hidden = false; }
@@ -45,9 +53,7 @@
     try {
       await api('/hub-api/login', { username: $('username').value.trim(), password: $('password').value });
       $('password').value = '';
-      const hash = location.hash;
-      const target = /^#session=[0-9a-f-]{36}$/i.test(hash) ? `/api/web-cli/${hash}` : '/';
-      location.replace(target);
+      location.replace(loginDestination());
     }
     catch (error) { showMessage('login-error', error.message); }
     finally { button.disabled = false; }

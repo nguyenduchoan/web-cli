@@ -32,7 +32,7 @@
       <form id="login-form" class="panel login-panel">
         <p class="eyebrow">CHÀO MỪNG TRỞ LẠI</p>
         <h2>Đăng nhập</h2>
-        <p class="muted">Đăng nhập để mở không gian dịch vụ của bạn.</p>
+        <p class="muted" id="login-purpose">Đăng nhập để mở không gian dịch vụ của bạn.</p>
         <label for="username">Tên đăng nhập</label>
         <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="Nhập tên đăng nhập" required>
         <label for="password">Mật khẩu</label>
@@ -44,6 +44,13 @@
     </section>
 
     <section id="hub-view" hidden>
+      <a href="/agent-work/" class="agent-feature" id="agent-work-card" aria-labelledby="agent-work-title">
+        <div>
+          <div class="agent-feature-heading"><strong id="agent-work-title">Điều phối agent</strong><span class="agent-feature-mode">Mô phỏng</span></div>
+          <p>Giao bài toán, theo dõi BA → Dev → QA và duyệt kết quả.</p>
+        </div>
+        <span class="agent-feature-action">Mở điều phối <span aria-hidden="true">→</span></span>
+      </a>
       <div class="welcome-row"><div><p class="eyebrow" id="greeting">KHÔNG GIAN DỊCH VỤ</p><h1>Mọi thứ, <span>ở đây.</span></h1><p class="lede">Chọn công cụ và bắt đầu công việc của bạn.</p></div><div class="account-actions"><button id="change-password" class="button secondary">Đổi mật khẩu</button><button id="logout" class="button quiet">Đăng xuất ↗</button></div></div>
       <div id="initial-notice" class="notice" hidden>Bạn đang dùng mật khẩu khởi tạo. Hãy chọn <strong>Đổi mật khẩu</strong> để đặt mật khẩu riêng.</div>
       <div class="section-heading"><h2>Dịch vụ của bạn <span class="count">02</span></h2><span class="availability" id="availability" role="status">Đang kiểm tra…</span></div>

@@ -5,11 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && tsc -p tsconfig.worker.json && vite build && node scripts/build-push-worker.mjs",
+    "build": "tsc -b && tsc -p tsconfig.worker.json && vite build && node scripts/build-push-worker.mjs && npm run build:agent-work",
+    "build:agent-work": "node scripts/build-agent-work.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "check": "tsc -b --noEmit && tsc -p tsconfig.worker.json --noEmit"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
     "@vitejs/plugin-react": "^5.1.1",
     "@xterm/addon-fit": "^0.10.0",
     "@xterm/xterm": "^5.5.0",
